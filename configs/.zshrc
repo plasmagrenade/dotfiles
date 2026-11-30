@@ -244,3 +244,6 @@ export PATH="/opt/homebrew/opt/llvm/bin:$PATH"
 # Add RVM to PATH for scripting. Make sure this is the last PATH variable change.
 export PATH="$PATH:$HOME/.rvm/bin"
 
+
+# Added by ode-laptop — mise (polyglot runtime version manager)
+eval "$(/Users/brenton/.local/bin/mise activate zsh)"

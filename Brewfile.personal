@@ -5,3 +5,5 @@ cask 'steam'
 cask 'transmission'
 cask 'unity'
 cask 'vlc'
+
+cask 'box-drive'

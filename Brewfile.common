@@ -17,10 +17,9 @@ brew 'tmux'
 brew 'wget'
 
 # Apps
-cask 'box-drive'
 cask 'nikitabobko/tap/aerospace'
-cask 'FelixKratz/formulae/borders'
-cask 'FelixKratz/formulae/sketchybar'
+brew 'FelixKratz/formulae/borders'
+brew 'FelixKratz/formulae/sketchybar'
 cask 'firefox'
 cask 'flux'
 cask 'font-sketchybar-app-font'
@@ -33,7 +32,6 @@ cask 'obsidian'
 cask 'sf-symbols'
 cask 'ubersicht'
 cask 'visual-studio-code'
-cask 'box-drive'
 cask 'spotify'
 
 # Fonts
