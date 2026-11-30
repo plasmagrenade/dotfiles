@@ -288,9 +288,13 @@ sudo pmset -a hibernatemode 0
 # Re-enable subpixel antialiasing
 defaults write -g CGFontRenderingFontSmoothingDisabled -bool FALSE
 
-# Require password immediately after sleep or screen saver begins
-defaults write com.apple.screensaver askForPassword -int 1
-defaults write com.apple.screensaver askForPasswordDelay -int 0
+# Require password immediately after sleep or screen saver begins.
+# (The old com.apple.screensaver askForPassword keys are ignored since 10.13;
+# sysadminctl is the only CLI way now, and it prompts for your login password.)
+if ! sysadminctl -screenLock status 2>&1 | grep -q "immediate"; then
+  echo "Setting screen lock to immediate — enter your login password:"
+  sysadminctl -screenLock immediate -password -
+fi
 
 # Save screenshots to custom dir
 mkdir -p ~/screenshots
@@ -510,10 +514,10 @@ fi
 # Top left screen corner → Mission Control
 # defaults write com.apple.dock wvous-tl-corner -int 2
 # defaults write com.apple.dock wvous-tl-modifier -int 0
-# Top right screen corner → Desktop
-defaults write com.apple.dock wvous-tr-corner -int 10
+# Top right screen corner → no-op
+defaults write com.apple.dock wvous-tr-corner -int 1
 defaults write com.apple.dock wvous-tr-modifier -int 0
-# Bottom right screen corner → Put display to sleep
+# Bottom right screen corner → Put display to sleep (locks, since screenLock is immediate)
 defaults write com.apple.dock wvous-br-corner -int 10
 defaults write com.apple.dock wvous-br-modifier -int 0
 
