@@ -523,8 +523,8 @@ fi
 # Top right screen corner → no-op
 defaults write com.apple.dock wvous-tr-corner -int 1
 defaults write com.apple.dock wvous-tr-modifier -int 0
-# Bottom right screen corner → Put display to sleep (locks, since screenLock is immediate)
-defaults write com.apple.dock wvous-br-corner -int 10
+# Bottom right screen corner → Lock Screen
+defaults write com.apple.dock wvous-br-corner -int 13
 defaults write com.apple.dock wvous-br-modifier -int 0
 
 ###############################################################################
@@ -945,7 +945,6 @@ defaults write com.tapbots.TweetbotMac OpenURLsDirectly -bool true
 for app in "Activity Monitor" \
     "Address Book" \
     "Calendar" \
-    "cfprefsd" \
     "Contacts" \
     "Dock" \
     "Finder" \
@@ -966,4 +965,41 @@ for app in "Activity Monitor" \
     "iCal"; do
     killall "${app}" &> /dev/null
 done
+
+###############################################################################
+# Verify that key settings actually persisted                                 #
+###############################################################################
+
+# Read back from the plist files on disk (not via cfprefsd's cache), so a write
+# that was silently lost shows up here.
+verify() {
+  local file="$1" key="$2" expected="$3" actual
+  actual="$(/usr/libexec/PlistBuddy -c "Print :$key" "$file" 2>/dev/null)"
+  if [[ "$actual" != "$expected" ]]; then
+    echo "WARNING: $key is '${actual:-<missing>}' in $(basename "$file"), expected '$expected'"
+    VERIFY_FAILED=true
+  fi
+}
+
+sleep 2  # give cfprefsd a moment to flush to disk
+VERIFY_FAILED=false
+GLOBAL_PLIST="$HOME/Library/Preferences/.GlobalPreferences.plist"
+DOCK_PLIST="$HOME/Library/Preferences/com.apple.dock.plist"
+verify "$GLOBAL_PLIST" KeyRepeat 1
+verify "$GLOBAL_PLIST" InitialKeyRepeat 15
+verify "$GLOBAL_PLIST" ApplePressAndHoldEnabled false
+verify "$GLOBAL_PLIST" com.apple.swipescrolldirection false
+verify "$GLOBAL_PLIST" AppleShowScrollBars Always
+verify "$DOCK_PLIST" autohide true
+verify "$DOCK_PLIST" wvous-br-corner 13
+if [[ ! -O ~/screenshots || ! -w ~/screenshots ]]; then
+  echo "WARNING: ~/screenshots isn't owned and writable by you, so screenshots won't save"
+  VERIFY_FAILED=true
+fi
+if $VERIFY_FAILED; then
+  echo "Some settings didn't persist — re-run \`bash .macos\` and check again."
+else
+  echo "Verified: key settings are saved."
+fi
+
 echo "Done. Note that some of these changes require a logout/restart to take effect."
