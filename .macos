@@ -296,8 +296,14 @@ if ! sysadminctl -screenLock status 2>&1 | grep -q "immediate"; then
   sysadminctl -screenLock immediate -password -
 fi
 
-# Save screenshots to custom dir
+# Save screenshots to custom dir. If the folder isn't writable by you (e.g. an
+# earlier run as root created it root-owned), screenshots are silently lost, and
+# `mkdir -p` won't fix an existing folder, so take ownership explicitly.
 mkdir -p ~/screenshots
+if [[ ! -O ~/screenshots || ! -w ~/screenshots ]]; then
+  sudo chown "$(id -un):$(id -gn)" ~/screenshots
+  chmod u+rwx ~/screenshots
+fi
 defaults write com.apple.screencapture location -string "${HOME}/screenshots"
 
 # Save screenshots in PNG format (other options: BMP, GIF, JPG, PDF, TIFF)
