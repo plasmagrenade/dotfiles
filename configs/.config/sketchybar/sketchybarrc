@@ -39,7 +39,7 @@ sketchybar --default "${default[@]}"
 sketchybar --add event aerospace_workspace_change
 
 # Add workspaces for all monitors
-for sid in "slack" "term" "sqc" "prim" "wtodo"; do
+for sid in "slack" "term" "main" "claude" "codex"; do
   # Determine which display this workspace should be shown on
   display_id="1"
 

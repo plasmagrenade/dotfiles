@@ -1,3 +1,8 @@
+config-version = 2
+
+# Workspaces that always exist, even with no windows
+persistent-workspaces = ['slack', 'term', 'main', 'claude', 'codex', 'music', 'fun', '8', '9', '0', 'meet', 'emergency']
+
 # Place a copy of this config to ~/.aerospace.toml
 # After that, you can edit ~/.aerospace.toml to your liking
 
@@ -144,28 +149,30 @@ alt-shift-equal = 'resize smart +50'
 # See: https://nikitabobko.github.io/AeroSpace/commands#workspace
 alt-1 = 'workspace slack'
 alt-2 = 'workspace term'
-alt-3 = 'workspace sqc'
-alt-4 = 'workspace prim'
-alt-5 = 'workspace wtodo'
+alt-3 = 'workspace main'
+alt-4 = 'workspace claude'
+alt-5 = 'workspace codex'
 alt-6 = 'workspace music'
 alt-7 = 'workspace fun'
 alt-8 = 'workspace 8'
 alt-9 = 'workspace 9'
 alt-0 = 'workspace 0'
 alt-m = 'workspace meet'
+alt-backtick = 'workspace emergency'
 
 # See: https://nikitabobko.github.io/AeroSpace/commands#move-node-to-workspace
 alt-shift-1 = 'move-node-to-workspace slack'
 alt-shift-2 = 'move-node-to-workspace term'
-alt-shift-3 = 'move-node-to-workspace sqc'
-alt-shift-4 = 'move-node-to-workspace prim'
-alt-shift-5 = 'move-node-to-workspace wtodo'
+alt-shift-3 = 'move-node-to-workspace main'
+alt-shift-4 = 'move-node-to-workspace claude'
+alt-shift-5 = 'move-node-to-workspace codex'
 alt-shift-6 = 'move-node-to-workspace music'
 alt-shift-7 = 'move-node-to-workspace fun'
 alt-shift-8 = 'move-node-to-workspace 8'
 alt-shift-9 = 'move-node-to-workspace 9'
 alt-shift-0 = 'move-node-to-workspace 0'
 alt-shift-m = 'move-node-to-workspace meet'
+alt-shift-backtick = 'move-node-to-workspace emergency'
 
 # See: https://nikitabobko.github.io/AeroSpace/commands#workspace-back-and-forth
 alt-tab = 'workspace-back-and-forth'
@@ -219,12 +226,13 @@ run = ['layout floating']
 [workspace-to-monitor-force-assignment]
 slack = 'main'                         # Monitor sequence number from left to right. 1-based indexing
 term = 'main'                       # Main monitor
-sqc = 'main'                  # Non-main monitor in case when there are only two monitors
-prim = 'main'                  # Non-main monitor in case when there are only two monitors
-wtodo = 'main'
+main = 'main'                  # Non-main monitor in case when there are only two monitors
+claude = 'main'                  # Non-main monitor in case when there are only two monitors
+codex = 'main'
 fun = 'main'
 meet = 'main'
 music = 'main'
+emergency = 'main'
 8 = 'secondary'
 9 = 'secondary'
 0 = 'secondary'
